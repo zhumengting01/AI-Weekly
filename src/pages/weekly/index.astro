@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PostList from '../../components/PostList.astro';
 import { getCollection } from 'astro:content';
-import { formatWeeklyTitle } from '../../utils/weekly';
 
 const allWeekly = await getCollection('weekly');
 const sortedWeekly = allWeekly.sort((a, b) => {
@@ -12,12 +11,12 @@ const sortedWeekly = allWeekly.sort((a, b) => {
 const weekly = sortedWeekly.map(post => ({
   ...post,
   url: `/weekly/${post.id}`,
-  frontmatter: { ...post.data, title: formatWeeklyTitle(post.data.date, post.data.title) }
+  frontmatter: post.data
 }));
 ---
 
 <BaseLayout title="AI 周刊">
-  <div class="max-w-3xl mx-auto">
+  <div>
     <header class="mb-12 text-center" transition:animate="fade">
       <h1 class="text-5xl mb-4">AI 周刊</h1>
       <p class="text-xl text-muted-foreground">

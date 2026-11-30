@@ -1,5 +1,5 @@
 ---
-import { formatDate } from '../utils/date';
+import { formatDate, formatWeek } from '../utils/date';
 import { optimizeImagePath } from '../utils/optimizeImagePath';
 import { getDiscoveryTags } from '../utils/tags';
 
@@ -31,17 +31,15 @@ const discoveryTags = getDiscoveryTags(tags);
 <article class="border-t border-gray-200 dark:border-gray-800 py-4 xl:py-8" transition:name={`post-${post.id}`}>
   <div class="space-y-2">
     <div class="flex flex-col sm:flex-row justify-between items-center gap-2 mb-2">
-      <h2 class="text-xl md:text-3xl xl:text-4xl">
+      <h2 class="m-0 text-xl md:text-3xl xl:text-4xl">
         <a href={post.url} class="hover:underline focus:outline-none rounded">
           {title}
         </a>
       </h2>
-      <time 
-        datetime={new Date(date).toISOString()}
-        class="text-gray-500 text-sm shrink-0 sm:ml-4 sm:text-right self-center"
-      >
-        {formatDate(date)}
-      </time>
+      <div class="flex shrink-0 flex-col text-center text-sm text-gray-500 sm:ml-4 sm:text-right">
+        <time datetime={new Date(date).toISOString()}>{formatDate(date)}</time>
+        <span>{formatWeek(date)}</span>
+      </div>
     </div>
     
     {showTags && discoveryTags.length > 0 && (

@@ -2,7 +2,6 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PostList from '../components/PostList.astro';
 import { getCollection } from 'astro:content';
-import { formatWeeklyTitle } from '../utils/weekly';
 
 // 获取最新周刊
 const allWeekly = await getCollection('weekly');
@@ -12,14 +11,14 @@ const sortedWeekly = allWeekly.sort((a, b) => {
 const latestWeekly = sortedWeekly.slice(0, 3).map(post => ({
   ...post,
   url: `/weekly/${post.id}`,
-  frontmatter: { ...post.data, title: formatWeeklyTitle(post.data.date, post.data.title) }
+  frontmatter: post.data
 }));
 const latestIssue = latestWeekly[0];
 
 ---
 
 <BaseLayout title="欢迎">
-  <div class="max-w-4xl mx-auto">
+  <div>
     <section class="text-center py-[8vh]" transition:animate="fade">
       <h1 class="text-7xl mb-8 font-bold">欢迎来到 AI Weekly</h1>
       <p class="text-2xl text-muted-foreground max-w-3xl mx-auto mb-14">
@@ -31,8 +30,8 @@ const latestIssue = latestWeekly[0];
     </section>
 
     {latestIssue?.frontmatter.takeaways && (
-      <section class="mb-16 border-y border-slate-200 dark:border-slate-800 py-8" aria-labelledby="brief-title">
-        <div class="grid gap-8 md:grid-cols-[11rem_1fr]">
+      <section class="border-y border-slate-200 dark:border-slate-800 py-8" aria-labelledby="brief-title">
+        <div class="home-section-inner grid gap-8 md:grid-cols-[11rem_minmax(0,1fr)]">
           <div>
             <h2 id="brief-title" class="mt-0 mb-2 text-2xl">本期导读</h2>
             <p class="mb-0 text-sm text-slate-500 dark:text-slate-400">{latestIssue.frontmatter.readerFor || '过去一周的关键变化'}</p>
@@ -48,8 +47,8 @@ const latestIssue = latestWeekly[0];
     )}
 
     {latestWeekly.length > 0 && (
-      <section class="mx-auto mb-16" transition:animate="fade">
-        <PostList posts={latestWeekly} showExcerpt={true} showTags={true} title="最新周刊" />
+      <section class="mx-auto mb-16" aria-label="近期周刊" transition:animate="fade">
+        <PostList posts={latestWeekly} showExcerpt={true} showTags={true} />
 
         <div class="text-center mt-12">
           <a href="/weekly" class="text-lg font-medium text-black dark:text-white py-2 px-4 rounded-md inline-block focus:outline-none hover:underline">
@@ -59,10 +58,10 @@ const latestIssue = latestWeekly[0];
       </section>
     )}
 
-    <section class="border-t border-slate-200 py-12 dark:border-slate-800" aria-labelledby="topics-title">
-      <div class="flex items-baseline justify-between gap-6">
+    <section class="border-t border-slate-200 py-4 dark:border-slate-800" aria-labelledby="topics-title">
+      <div class="flex items-center justify-between gap-6">
         <div>
-          <h2 id="topics-title" class="mt-0 mb-2 text-2xl">持续追踪</h2>
+          <h2 id="topics-title" class="mt-0 mb-1 text-2xl">持续追踪</h2>
           <p class="mb-0 text-slate-500 dark:text-slate-400">围绕重要主题回看每周变化。</p>
         </div>
         <a href="/topics" class="shrink-0 text-sm font-semibold">浏览专题</a>
@@ -71,3 +70,10 @@ const latestIssue = latestWeekly[0];
 
   </div>
 </BaseLayout>
+
+<style>
+  .home-section-inner {
+    max-width: 56rem;
+    margin-inline: auto;
+  }
+</style>

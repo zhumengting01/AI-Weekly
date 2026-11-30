@@ -63,7 +63,7 @@ const jsonLD = type === 'article' && jsonLDArticle ? jsonLDArticle : jsonLDWebsi
 ---
 
 <!DOCTYPE html>
-<html lang="zh-CN" class="scroll-smooth">
+<html lang="zh-CN" class="scroll-smooth scroll-pt-20">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -121,8 +121,8 @@ const jsonLD = type === 'article' && jsonLDArticle ? jsonLDArticle : jsonLDWebsi
   </head>
   <body class="text-gray-900 bg-white dark:text-gray-300 dark:bg-slate-900 transition-colors duration-300">
     <div class="bg-white dark:bg-slate-900 transition-colors duration-300">
-      <header class="mx-auto max-w-4xl py-8">
-        <div class="flex items-center justify-between">
+      <header class="sticky top-0 z-50 bg-white shadow-sm dark:bg-slate-900">
+        <div class="page-container flex h-16 items-center justify-between">
           <a href="/" class="text-2xl font-semibold" transition:animate="fade">AI Weekly</a>
 
           <!-- Desktop Navigation -->
@@ -146,6 +146,7 @@ const jsonLD = type === 'article' && jsonLDArticle ? jsonLDArticle : jsonLDWebsi
               type="button"
               class="inline-flex items-center justify-center p-2 bg-white dark:bg-slate-900 text-gray-900 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-slate-800 focus:outline-none border-0"
               aria-expanded="false"
+              aria-controls="mobile-menu"
               aria-label="切换菜单"
             >
             <svg id="menu-icon" class="block h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
@@ -159,7 +160,7 @@ const jsonLD = type === 'article' && jsonLDArticle ? jsonLDArticle : jsonLDWebsi
         </div>
 
         <!-- Mobile Navigation -->
-        <nav id="mobile-menu" class="hidden md:hidden mt-6 pt-4 border-t border-gray-200 dark:border-gray-800 space-y-1">
+        <nav id="mobile-menu" class="page-container hidden md:hidden max-h-[calc(100dvh-4rem)] overflow-y-auto overscroll-contain py-2 border-t border-gray-200 dark:border-gray-800 space-y-1">
           <a href="/" class={currentPath === '/' ? 'block px-3 py-2 text-sm font-bold underline underline-offset-4 text-gray-900 dark:text-gray-100' : 'block px-3 py-2 text-sm text-gray-900 dark:text-gray-300 hover:underline'}>首页</a>
           <a href="/weekly" class={currentPath === '/weekly' || currentPath === '/weekly/' || currentPath.startsWith('/weekly/') ? 'block px-3 py-2 text-sm font-bold underline underline-offset-4 text-gray-900 dark:text-gray-100' : 'block px-3 py-2 text-sm text-gray-900 dark:text-gray-300 hover:underline'}>周刊</a>
           <a href="/topics" class={currentPath === '/topics' || currentPath === '/topics/' || currentPath.startsWith('/topics/') ? 'block px-3 py-2 text-sm font-bold underline underline-offset-4 text-gray-900 dark:text-gray-100' : 'block px-3 py-2 text-sm text-gray-900 dark:text-gray-300 hover:underline'}>专题</a>
@@ -169,11 +170,11 @@ const jsonLD = type === 'article' && jsonLDArticle ? jsonLDArticle : jsonLDWebsi
         </nav>
       </header>
       
-      <main class="pt-4 pb-10" transition:animate="fade">
+      <main class:list={['page-container pt-4', { 'pb-10': currentPath !== '/' }]} transition:animate="fade">
         <slot />
       </main>
       
-      <footer id="site-footer" class="max-w-4xl mx-auto py-8 border-t border-gray-200 dark:border-gray-800 mt-12">
+      <footer id="site-footer" class:list={['page-container py-8 border-t border-gray-200 dark:border-gray-800', { 'mt-12': currentPath !== '/' }]}>
         <div class="flex flex-col md:flex-row justify-between items-center gap-4">
           <div class="text-sm text-gray-400 dark:text-gray-600 tracking-wide">
             由 <span class="font-medium text-gray-700 dark:text-gray-300">zmt</span> 制作

@@ -2,7 +2,7 @@
 import BaseLayout from './BaseLayout.astro';
 import PostNavigation from '../components/PostNavigation.astro';
 import TableOfContents from '../components/TableOfContents.astro';
-import { formatDate } from '../utils/date';
+import { formatDate, formatWeek } from '../utils/date';
 import { optimizeImagePath } from '../utils/optimizeImagePath';
 import { getDiscoveryTags } from '../utils/tags';
 
@@ -33,12 +33,13 @@ const publishDate = new Date(date);
   publishedDate={publishDate}
   modifiedDate={updatedDate}
 >
-  <div class="max-w-[72rem] mx-auto px-4 flex gap-12">
+  <div class="xl:flex xl:gap-12">
   <article id="main-content" class="flex-1 min-w-0">
-    <header class="max-w-4xl mb-10">
+    <header class="mb-10">
       <div class="text-gray-500 text-sm mb-2">
         <time datetime={publishDate.toISOString()}>{formatDate(date)}</time> • <span aria-label={`${readingTime} 分钟阅读`}>{readingTime} 分钟阅读</span>
         {updatedDate && <> • <span>更新于 {formatDate(updatedDate)}</span></>}
+        <div>{formatWeek(date)}</div>
       </div>
       <h1 class="text-5xl mb-6" transition:name={`title-${slug}`}>{title}</h1>
       {excerpt && <p class="text-xl text-gray-500">{excerpt}</p>}
@@ -78,7 +79,7 @@ const publishDate = new Date(date);
     <TableOfContents headings={headings} mobileOnly={true} />
 
     {optimizedImagePath && (
-      <div class="max-w-4xl mx-auto mt-2 mb-10 feature-image" transition:name={`image-${slug}`}>
+      <div class="mt-2 mb-10 feature-image" transition:name={`image-${slug}`}>
         <img
           src={optimizedImagePath}
           alt={`文章"${title}"的特色图片`}
@@ -91,7 +92,7 @@ const publishDate = new Date(date);
       </div>
     )}
 
-    <div class="max-w-4xl prose prose-xl">
+    <div class="prose prose-xl max-w-none">
       <slot />
     </div>
 
@@ -103,11 +104,11 @@ const publishDate = new Date(date);
       </aside>
     )}
 
-    <div class="max-w-4xl">
+    <div>
       <PostNavigation prevPost={prevPost} nextPost={nextPost} />
     </div>
 
-    <footer class="max-w-4xl py-8 border-t border-gray-200 dark:border-gray-800 mt-12">
+    <footer class="py-8 border-t border-gray-200 dark:border-gray-800 mt-12">
       <div class="flex flex-col md:flex-row justify-between items-center gap-4">
         <div class="text-sm text-gray-400 dark:text-gray-600 tracking-wide">
           由 <span class="font-medium text-gray-700 dark:text-gray-300">zmt</span> 制作
@@ -129,7 +130,7 @@ const publishDate = new Date(date);
     </footer>
   </article>
 
-  <div class="translate-x-16"><TableOfContents headings={headings} /></div>
+  <div class="hidden xl:block"><TableOfContents headings={headings} /></div>
 </div>
 
 <style is:global>

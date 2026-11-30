@@ -1,7 +1,6 @@
 ---
 import { getCollection, render } from 'astro:content';
 import PostLayout from '../../layouts/PostLayout.astro';
-import { formatWeeklyTitle } from '../../utils/weekly';
 
 export async function getStaticPaths() {
   const allWeekly = await getCollection('weekly');
@@ -11,33 +10,31 @@ export async function getStaticPaths() {
   );
 
   return sortedWeekly.map((entry, index) => {
-    const weekTitle = formatWeeklyTitle(entry.data.date, entry.data.title);
     const prevPost = sortedWeekly[index - 1]
       ? {
           url: `/weekly/${sortedWeekly[index - 1].id}`,
-          title: formatWeeklyTitle(sortedWeekly[index - 1].data.date, sortedWeekly[index - 1].data.title)
+          title: sortedWeekly[index - 1].data.title
         }
       : null;
 
     const nextPost = sortedWeekly[index + 1]
       ? {
           url: `/weekly/${sortedWeekly[index + 1].id}`,
-          title: formatWeeklyTitle(sortedWeekly[index + 1].data.date, sortedWeekly[index + 1].data.title)
+          title: sortedWeekly[index + 1].data.title
         }
       : null;
 
     return {
       params: { slug: entry.id },
-      props: { entry, prevPost, nextPost, weekTitle },
+      props: { entry, prevPost, nextPost },
     };
   });
 }
 
-const { entry, prevPost, nextPost, weekTitle } = Astro.props;
+const { entry, prevPost, nextPost } = Astro.props;
 const { Content, headings } = await render(entry);
-const frontmatter = { ...entry.data, title: weekTitle };
 ---
 
-<PostLayout frontmatter={frontmatter} headings={headings} prevPost={prevPost} nextPost={nextPost}>
+<PostLayout frontmatter={entry.data} headings={headings} prevPost={prevPost} nextPost={nextPost}>
   <Content />
 </PostLayout>

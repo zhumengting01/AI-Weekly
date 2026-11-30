@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { formatWeeklyTitle } from '../utils/weekly.js';
+import { formatWeek } from '../utils/date.js';
 import { getDiscoveryTags } from '../utils/tags.js';
 
 /**
@@ -39,9 +39,10 @@ export async function GET() {
   const weekly = await getCollection('weekly');
 
   const index = weekly.map((entry) => ({
-    slug: entry.slug,
+    slug: entry.id,
     title: entry.data.title,
-    displayTitle: formatWeeklyTitle(entry.data.date, entry.data.title),
+    displayTitle: entry.data.title,
+    week: formatWeek(entry.data.date),
     description: entry.data.excerpt || '',
     date: entry.data.date,
     tags: getDiscoveryTags(entry.data.tags),

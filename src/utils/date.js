@@ -1,4 +1,4 @@
-import { format, getISOWeek, getISOWeekYear } from 'date-fns';
+import { format, getISOWeek } from 'date-fns';
 import { zhCN } from 'date-fns/locale';
 
 /**
@@ -12,13 +12,11 @@ export function formatDate(date) {
 }
 
 /**
- * 根据日期生成周刊标题，格式为 "YYYY年第X周"
+ * 根据发布日期生成 ISO 周次标签
  * @param {string|Date} date - 日期
- * @returns {string} - 格式如 "2026年第24周"
+ * @returns {string} - 格式如 "第24周"
  */
-export function getWeekTitle(date) {
+export function formatWeek(date) {
   const dateObject = typeof date === 'string' ? new Date(date) : date;
-  const year = getISOWeekYear(dateObject);
-  const week = getISOWeek(dateObject);
-  return `${year}年第${week}周`;
+  return `第${getISOWeek(dateObject)}周`;
 }

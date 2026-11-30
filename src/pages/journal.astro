@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
-import { formatWeeklyTitle } from '../utils/weekly';
+import { formatWeek } from '../utils/date';
 import { getDiscoveryTags } from '../utils/tags';
 
 const allWeekly = await getCollection('weekly');
@@ -26,7 +26,7 @@ sortedWeekly.forEach(post => {
 ---
 
 <BaseLayout title="归档">
-  <div class="max-w-3xl mx-auto min-h-[52vh]">
+  <div class="min-h-[52vh]">
     <header class="mb-12 text-center" transition:animate="fade">
       <h1 class="text-5xl mb-4">归档</h1>
       <p class="text-xl text-muted-foreground">
@@ -62,15 +62,16 @@ sortedWeekly.forEach(post => {
               const date = new Date(post.data.date);
               const day = date.getDate();
               return (
-                <li class="flex items-start gap-4 group" data-tags={getDiscoveryTags(post.data.tags).join('|')}>
-                  <span class="text-sm text-gray-400 dark:text-gray-600 mt-1 w-8 text-right shrink-0">
-                    {day}日
+                <li class="flex items-center gap-4 group" data-tags={getDiscoveryTags(post.data.tags).join('|')}>
+                  <span class="flex flex-col text-sm text-gray-400 dark:text-gray-600 w-14 text-right shrink-0">
+                    <time datetime={date.toISOString()}>{day}日</time>
+                    <span>{formatWeek(date)}</span>
                   </span>
                   <a
                     href={`/weekly/${post.id}`}
                     class="text-lg text-gray-800 dark:text-gray-200 hover:text-gray-600 dark:hover:text-gray-400 transition-colors group-hover:underline"
                   >
-                    {formatWeeklyTitle(post.data.date, post.data.title)}
+                    {post.data.title}
                   </a>
                 </li>
               );
