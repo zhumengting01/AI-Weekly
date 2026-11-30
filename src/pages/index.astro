@@ -19,9 +19,9 @@ const latestIssue = latestWeekly[0];
 
 <BaseLayout title="欢迎">
   <div>
-    <section class="text-center py-[8vh]" transition:animate="fade">
-      <h1 class="text-7xl mb-8 font-bold">欢迎来到 AI Weekly</h1>
-      <p class="text-2xl text-muted-foreground max-w-3xl mx-auto mb-14">
+    <section class="flex flex-col items-center py-[clamp(2rem,6vh,3rem)] text-center" transition:animate="fade">
+      <h1 class="mt-0 mb-8 text-7xl font-bold">欢迎来到 AI Weekly</h1>
+      <p class="text-2xl text-muted-foreground max-w-3xl mx-auto mb-8">
         每周精选 AI 领域热点新闻、工具推荐和开源项目
       </p>
       <a href={latestWeekly.length > 0 ? latestWeekly[0].url : '/weekly'} class="btn-primary btn-lg tracking-wide no-underline hover:no-underline transform transition-all duration-300 hover:scale-105 hover:shadow-[0_3.5rem_5rem_rgba(21,21,21,0.3)] shadow-[0_3rem_4rem_rgba(21,21,21,0.25)] dark:bg-white dark:text-black dark:hover:bg-gray-100">

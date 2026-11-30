@@ -170,7 +170,7 @@ const jsonLD = type === 'article' && jsonLDArticle ? jsonLDArticle : jsonLDWebsi
         </nav>
       </header>
       
-      <main class:list={['page-container pt-4', { 'pb-10': currentPath !== '/' }]} transition:animate="fade">
+      <main class:list={['page-container', { 'pt-4 pb-10': currentPath !== '/' }]} transition:animate="fade">
         <slot />
       </main>
       
